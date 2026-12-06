@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trading Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0e9;--s1:#fffdf9;--s2:#efebe2;--ln:#ddd6c6;--tx:#1a1f2b;--mu:#6f7788;--ac:#8f6a22;--ink:#fff;--win:#0e8a64;--lose:#c92f48;--be:#586b91;--sh:0 1px 2px rgba(40,30,10,.05),0 12px 32px -16px rgba(40,30,10,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0d13;--s1:#11161f;--s2:#171e2a;--ln:#222b3a;--tx:#ece8df;--mu:#8a93a6;--ac:#cfaa61;--ink:#17110a;--win:#4cc79a;--lose:#ec6a7f;--be:#8fa3c7;--sh:0 1px 0 rgba(255,255,255,.03) inset,0 18px 40px -20px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0d13;--s1:#11161f;--s2:#171e2a;--ln:#222b3a;--tx:#ece8df;--mu:#8a93a6;--ac:#cfaa61;--ink:#17110a;--win:#4cc79a;--lose:#ec6a7f;--be:#8fa3c7;--sh:0 1px 0 rgba(255,255,255,.03) inset,0 18px 40px -20px rgba(0,0,0,.7);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100%}
+.serif,h1,h2.t{font-family:Fraunces,Georgia,serif;font-weight:500}
+.num{font-variant-numeric:tabular-nums}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#side{display:none}
+main{max-width:1120px;margin:0 auto;padding:22px 18px 120px}
+h1{font-size:30px;line-height:1.15;margin:2px 0 4px;letter-spacing:-.01em}
+h2{font-size:15px;font-weight:700;margin:30px 0 12px}
+.sub{color:var(--mu);margin:0 0 20px;max-width:60ch}
+.hint{color:var(--mu);font-size:12.5px}
+.k{color:var(--mu);font-size:12.5px;font-weight:600}
+.win{color:var(--win)}.lose{color:var(--lose)}.be{color:var(--be)}.ac{color:var(--ac)}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:18px;box-shadow:var(--sh)}
+.card+.card{margin-top:12px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:1fr 1fr}
+.v{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:500;letter-spacing:-.02em;margin-top:2px;line-height:1.2}
+.hero{display:grid;gap:18px;padding:22px}
+.hero .big{font-family:Fraunces,Georgia,serif;font-size:56px;line-height:1;font-weight:500;letter-spacing:-.03em;margin:6px 0 8px}
+.row{display:flex;gap:10px;align-items:center}.row>.f{flex:1}.sp{justify-content:space-between}
+.sc{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{color:var(--mu);font-weight:600;text-align:left;font-size:12px;padding:6px 10px;white-space:nowrap}
+td{padding:11px 10px;border-top:1px solid var(--ln);white-space:nowrap}
+tr.c{cursor:pointer}tr.c:hover td{background:var(--s2)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid var(--ln);background:var(--s2)}
+.pill.W{color:var(--win)}.pill.L{color:var(--lose)}.pill.B{color:var(--be)}
+.st{--c:var(--mu)}.st.Challenge{--c:#5b8cff}.st.Buffer{--c:#b48cff}.st.SIM{--c:#e0a13c}.st.Live{--c:var(--win)}
+.st.pill{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.btn{border:1px solid transparent;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700;background:var(--ac);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.g{background:var(--s2);color:var(--tx);border-color:var(--ln)}.btn.d{background:transparent;color:var(--lose);border-color:color-mix(in srgb,var(--lose) 50%,transparent)}.btn.w{width:100%}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--ln);background:var(--s2);display:inline-grid;place-items:center;cursor:pointer;flex:none}.ib.d{color:var(--lose)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.chips button{flex:none;padding:8px 16px;border-radius:99px;border:1px solid var(--ln);background:var(--s1);font-weight:600;font-size:13px;cursor:pointer}.chips button.on{background:var(--ac);color:var(--ink);border-color:var(--ac)}
+.seg{display:flex;gap:8px}.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--s2);font-weight:600;cursor:pointer}.seg button.on{background:var(--ac);color:var(--ink);border-color:var(--ac)}.seg button.on.Win{background:var(--win);border-color:var(--win);color:#fff}.seg button.on.Lose{background:var(--lose);border-color:var(--lose);color:#fff}.seg button.on.BE{background:var(--be);border-color:var(--be);color:#fff}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--mu);margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:44px;background:var(--s2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font:16px Manrope,sans-serif}
+textarea{min-height:70px;resize:vertical}
+td input{min-height:40px;padding:6px;text-align:center;width:84px}
+.bar{height:6px;border-radius:9px;background:var(--s2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--ln);cursor:pointer}.chk u{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--ln);display:grid;place-items:center;color:transparent;text-decoration:none;font-size:13px}.chk.on u{background:var(--win);border-color:var(--win);color:#fff}
+.rule{border-left:2px solid var(--ac);padding:2px 0 2px 14px;margin:12px 0}.rule.x{border-color:var(--lose)}
+.cap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.cap div{background:var(--s2);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mu)}.cap b{display:block;color:var(--tx);font-size:13.5px;margin-top:1px}
+.firm{cursor:pointer}.firm:hover{border-color:var(--ac)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--mu)}.meta b{color:var(--tx);font-weight:600}
+.note{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln);font-size:13px;color:var(--mu);white-space:pre-wrap}
+.empty{text-align:center;color:var(--mu);padding:30px 10px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:21px;margin:0 10px 28px}.logo s{width:30px;height:30px;border-radius:9px;background:var(--ac);color:var(--ink);display:grid;place-items:center;text-decoration:none;font-size:16px}
+.ng{font-size:12px;font-weight:700;color:var(--mu);margin:20px 12px 6px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--s1) 90%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+#nav a,#nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mu);padding:6px 0;min-height:48px;cursor:pointer}
+#nav .on{color:var(--ac)}
+.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:14;width:56px;height:56px;border-radius:50%;padding:0;box-shadow:0 14px 30px -8px rgba(0,0,0,.45)}
+.ov{position:fixed;inset:0;background:rgba(5,8,12,.62);backdrop-filter:blur(5px);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fi .18s}
+.sheet{background:var(--s1);width:100%;max-width:540px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px));border:1px solid var(--ln);animation:up .24s ease-out}
+.sheet h3{font-family:Fraunces,serif;font-weight:500;font-size:22px;margin:0}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shot{aspect-ratio:4/3;border:1.5px dashed var(--ln);border-radius:12px;display:grid;place-items:center;color:var(--mu);font-size:12.5px;background-size:cover;background-position:center;cursor:pointer;text-align:center}
+.mm{display:flex;align-items:center;gap:12px;padding:14px 4px;border-top:1px solid var(--ln);font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;z-index:99;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}#toast.s{opacity:1}
+@keyframes fi{from{opacity:0}}@keyframes up{from{transform:translateY(24px);opacity:.4}}
+@media(min-width:900px){
+#nav{display:none}.fab{bottom:30px;right:34px}
+#side{display:block;position:fixed;left:0;top:0;bottom:0;width:236px;padding:28px 14px;border-right:1px solid var(--ln);background:var(--s1);overflow:auto}
+#side a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:11px;color:var(--mu);font-weight:600;margin-bottom:2px}#side a:hover{color:var(--tx)}#side a.on{background:var(--s2);color:var(--tx)}#side a.on svg{color:var(--ac)}
+main{margin-left:236px;max-width:none;padding:40px 48px 70px}
+.hero{grid-template-columns:minmax(220px,.8fr) 1.4fr;align-items:center;gap:36px}
+.g4{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;align-items:start}.two .card+.card{margin-top:0}
+.ov{align-items:center}.sheet{border-radius:22px}
+}
+@media(max-width:420px){.cap{grid-template-columns:1fr 1fr}.hero .big{font-size:46px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--ac:#8a6420;--ac2:#c39a45;--glow:rgba(195,154,69,.2);--r:20px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#05070c;--s1:#0d121b;--s2:#151c29;--ln:#1e2735;--tx:#f1ede4;--mu:#8893a8;--ac:#d6b36a;--ac2:#f4e0a8;--win:#3fe0a8;--lose:#ff6b82;--glow:rgba(214,179,106,.17);--ink:#1a1206}}
+:root[data-theme="dark"]{--bg:#05070c;--s1:#0d121b;--s2:#151c29;--ln:#1e2735;--tx:#f1ede4;--mu:#8893a8;--ac:#d6b36a;--ac2:#f4e0a8;--win:#3fe0a8;--lose:#ff6b82;--glow:rgba(214,179,106,.17);--ink:#1a1206}
+body{background:radial-gradient(1000px 560px at 85% -10%,var(--glow),transparent 62%),radial-gradient(700px 480px at -8% 108%,rgba(90,120,220,.09),transparent 62%),var(--bg);background-attachment:fixed}
+h1{font-size:40px;letter-spacing:-.025em;font-weight:500}
+h2{font-size:13px;letter-spacing:.01em;color:var(--mu);margin:34px 0 12px}
+.card{border-radius:var(--r);background:linear-gradient(180deg,color-mix(in srgb,var(--s1) 94%,#fff),var(--s1));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 28px 50px -32px rgba(0,0,0,.75);transition:border-color .2s}
+.v{font-size:32px;letter-spacing:-.03em}
+.k{font-size:12.5px;letter-spacing:.02em}
+.hero{position:relative;overflow:hidden;padding:28px;border-color:color-mix(in srgb,var(--ac) 38%,var(--ln));background:radial-gradient(520px 260px at 100% 0,var(--glow),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--s1) 92%,#fff),var(--s1))}
+.hero:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--ac2),transparent);opacity:.7}
+.hero .big{font-size:68px;letter-spacing:-.04em;text-shadow:0 0 40px color-mix(in srgb,currentColor 35%,transparent)}
+.btn{background:linear-gradient(135deg,var(--ac2),var(--ac));box-shadow:0 10px 24px -10px var(--ac),inset 0 1px 0 rgba(255,255,255,.35);border-radius:13px;letter-spacing:.01em}
+.btn.g,.btn.d{box-shadow:none;background:var(--s2)}.btn.d{background:transparent}
+.btn:hover{filter:brightness(1.07)}
+.fab{bottom:calc(98px + env(safe-area-inset-bottom,0px));width:58px;height:58px}
+.chips button.on,.seg button.on{background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+th{font-size:11.5px;letter-spacing:.04em}
+tr.c:hover td{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.firm:hover{border-color:var(--ac);transform:translateY(-2px)}.firm{transition:transform .2s,border-color .2s}
+.cap div{background:color-mix(in srgb,var(--s2) 80%,transparent);border:1px solid var(--ln);border-radius:12px}
+.pill{background:color-mix(in srgb,var(--s2) 80%,transparent)}
+.rule{border-image:linear-gradient(var(--ac2),var(--ac)) 1;border-left-width:2px}.rule.x{border-image:none;border-color:var(--lose)}
+.sheet{background:linear-gradient(180deg,color-mix(in srgb,var(--s1) 94%,#fff),var(--s1));box-shadow:0 -30px 80px -20px rgba(0,0,0,.6)}
+.ov{background:rgba(3,5,9,.7)}
+#nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:1px solid var(--ln);border-radius:24px;padding:6px;background:color-mix(in srgb,var(--s1) 82%,transparent);box-shadow:0 20px 40px -12px rgba(0,0,0,.6)}
+#nav .on{color:var(--ac2);background:color-mix(in srgb,var(--ac) 12%,transparent);border-radius:18px}
+.logo{align-items:center}.logo s{background:linear-gradient(135deg,var(--ac2),var(--ac));box-shadow:0 8px 20px -6px var(--ac);width:36px;height:36px;border-radius:11px;font-size:17px}
+.logo span{display:flex;flex-direction:column;line-height:1.15}.logo small{font:600 11.5px Manrope,sans-serif;color:var(--mu);margin-top:3px}
+.sf{margin:auto 4px 0;padding:16px;border:1px solid var(--ln);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 12%,var(--s2)),var(--s2))}.sf .v{font-size:26px}
+.draw{animation:dr 1.7s .1s cubic-bezier(.3,.6,.2,1) both}
+@keyframes dr{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@media(min-width:900px){#side{display:flex;flex-direction:column;background:linear-gradient(180deg,color-mix(in srgb,var(--s1) 96%,#fff),var(--bg))}#side a.on{background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 16%,transparent),transparent);box-shadow:inset 2px 0 0 var(--ac)}.fab{bottom:34px}main{padding-top:48px}.hero .big{font-size:84px}}
+@media(max-width:420px){h1{font-size:34px}.hero{padding:22px}.hero .big{font-size:52px}}
+body:after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h2{display:flex;align-items:center;gap:14px}h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ln),transparent)}
+h1{font-variation-settings:"opsz" 144;font-weight:400}
+.v{font-variation-settings:"opsz" 72;font-weight:400}
+.hero .big{font-weight:300;font-variation-settings:"opsz" 144;text-shadow:none}
+.hero .big.win{background:linear-gradient(180deg,#fff 0,var(--win) 130%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px color-mix(in srgb,var(--win) 40%,transparent))}
+.hero .big.lose{filter:drop-shadow(0 0 28px color-mix(in srgb,var(--lose) 40%,transparent))}
+:root:not([data-theme="dark"]) .hero .big.win{background:none;color:var(--win)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero .big.win{background:linear-gradient(180deg,#fff 0,var(--win) 130%);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.tick{overflow:hidden;margin:-6px -18px 22px;padding:11px 0;border-block:1px solid var(--ln);background:color-mix(in srgb,var(--s1) 55%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tk{display:flex;gap:38px;width:max-content;font-size:12.5px;font-weight:600;color:var(--mu);animation:tk 48s linear infinite}.tk span{white-space:nowrap}.tk em{font-style:normal}
+@keyframes tk{to{transform:translateX(-50%)}}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;margin-top:14px}.heat i{aspect-ratio:1;border-radius:4px;background:var(--s2);border:1px solid color-mix(in srgb,var(--ln) 60%,transparent);min-width:0}
+.rg{display:flex;align-items:center;gap:20px;margin-top:10px}.rg .hint{line-height:1.9}
+@media(min-width:900px){.tick{margin:-14px -48px 30px}.heat{gap:5px}}
+@media(prefers-reduced-motion:reduce){.tk{animation:none}}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}.cd{font-size:11.5px;font-weight:600;color:var(--mu);text-align:center;padding-bottom:2px}.calg .e{display:block}
+.cal{min-height:48px;border:1px solid color-mix(in srgb,var(--ln) 70%,transparent);border-radius:10px;padding:5px 6px;background:color-mix(in srgb,var(--s2) 55%,transparent);display:flex;flex-direction:column;justify-content:space-between;min-width:0}.cal small{font-size:11px;color:var(--mu);font-weight:600}.cal b{font-size:11px;font-weight:700;text-align:right;white-space:nowrap}.cal.fut{opacity:.4}.cal.today{box-shadow:0 0 0 1.5px var(--ac)}.cal.today small{color:var(--ac2)}
+@media(min-width:900px){.cal{min-height:62px}.cal b{font-size:12.5px}.cal small{font-size:12px}}
+.eye{position:fixed;z-index:30;top:calc(10px + env(safe-area-inset-top,0px));right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:color-mix(in srgb,var(--s1) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;cursor:pointer;color:var(--mu)}.eye[aria-pressed="true"]{color:var(--ac2);border-color:var(--ac)}
+main{padding-top:64px}@media(min-width:900px){.eye{top:16px;right:34px}main{padding-top:64px}}
+body.sec .num,body.sec .v,body.sec .big,body.sec .cap b,body.sec .tk em,body.sec .cal b,body.sec .rg svg text{filter:blur(8px)!important;user-select:none}
+.pg{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}.pg .bar{margin-top:7px;height:7px}.pg .k{font-size:12.5px}
+.rf{display:grid;gap:12px}.rf .card+.card{margin-top:0}.rt td input{width:78px;padding:6px}.rt td{padding:8px 6px}
+@media(min-width:900px){.rf{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<aside id="side"></aside><main id="m"></main><nav id="nav"></nav>
+<button class="btn fab" id="fab" aria-label="Tranzacție nouă"></button>
+<div id="toast"></div><button class="eye" id="eye" aria-label="Mod secret"></button><input type="file" id="fi" accept=".json" hidden><input type="file" id="fz" accept=".zip,application/zip" hidden>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== CONFIGURARE CLOUD (Supabase) ===== */
+const SB_URL='https://airyjorwxqftiaqnrwzh.supabase.co',SB_KEY='sb_publishable_lK_rs8PuLbSVlQv-35areg_BjNe6Icj';
+const SEED=[["T001","2026-11-03","14:20","Long","Lose",0],["T002","2026-11-03","15:15","Long","Win",2],["T003","2026-11-05","15:00","Short","Win",1.6],["T004","2026-11-10","14:56","Short","Lose",0],["T005","2026-11-18","09:55","Long","Win",2],["T006","2026-11-19","15:20","Long","Lose",0],["T007","2026-11-20","10:04","Long","Win",2.5],["T008","2026-11-23","15:06","Long","Win",2],["T009","2026-11-24","10:35","Long","Lose",0],["T010","2026-11-24","15:12","Short","Lose",0],["T011","2026-11-25","15:45","Long","Win",2],["T012","2026-11-30","15:19","Long","Win",2.4],["T013","2026-12-01","09:22","Long","Win",2.5],["T014","2026-12-02","15:18","Short","Win",2.6]].map(([id,d,t,dir,res,rr])=>({id,d,t,dir,res,rr,n:''}));
+const K='trading_hub_v1',KP='propdesk.v1',STAGES=['Challenge','Buffer','SIM','Live'];
+const IC={dash:'M3 11l9-8 9 8v10H3z',jurnal:'M5 4h14v16H5zM9 9h6M9 13h6',stat:'M5 20V10M12 20V4M19 20v-7',per:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',strat:'M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z',risc:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',conturi:'M4 21V5l8-2v18M12 9h8v12M7 9h2M7 13h2M7 17h2',date:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6',plus:'M12 5v14M5 12h14',edit:'M4 20h4L19 9l-4-4L4 16z',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',back:'M15 5l-7 7 7 7',chev:'M9 5l7 7-7 7',more:'M5 12h.01M12 12h.01M19 12h.01',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',eyeoff:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6zM4 4l16 16'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
+const NAV=[['Trading',[['dashboard','dash','Dashboard'],['jurnal','jurnal','Jurnal'],['statistici','stat','Statistici'],['perioade','per','Luni și ani'],['strategie','strat','Strategie']]],['Conturi',[['conturi','conturi','Prop firms'],['risc','risc','Risc']]],['Aplicație',[['date','date','Date și backup']]]];
+const PASSED=['SIM','Live'];
+const ALL=NAV.flatMap(g=>g[1]),TABS=['dashboard','jurnal','conturi','risc'];
+const LUNI=['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'],ZILE=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
+const CHECKS=['DOL este punct extrem','DOL format după 8:30 AM NY sau 13:30 PM NY','DOL a atras lichiditate la extremități','Este cel mai recent și proaspăt SWP (max 1 sus și 1 jos)','Spargerea DOL e rapidă, impulsivă, decisivă, ca un BOS','Reacție rapidă, fără structură de continuare sau range','MSS sparge micro SWP cu displacement și FVG','Entry în killzone (08:30–11:05 / 13:30–15:30)','Un singur trade / sesiune, indiferent de rezultat','RR minim 1:2, TP la cel mai apropiat BSL/SSL'];
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2=x=>Math.round(x*100)/100,fR=x=>(x>0?'+':'')+f2(x)+'R',cl=x=>x>0?'win':x<0?'lose':'be',pc=x=>x==null?'–':Math.round(x*100)+'%';
+const money=n=>'$'+Number(n||0).toLocaleString('en-US'),sz=n=>n>=1000?(n/1000)+'K':String(n),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.className='s';clearTimeout(tt);tt=setTimeout(()=>e.className='',2300)}
+/* ---- state ---- */
+const emptyP=()=>({firms:[],accounts:[],sizes:[50000,100000,150000],rules:{}});
+function normP(d){const o=emptyP();o.firms=(d.firms||[]).filter(f=>f&&f.id&&f.name).map(f=>({id:String(f.id),name:String(f.name),sizes:Array.isArray(f.sizes)?f.sizes.map(Number).filter(n=>n>0):null,rules:f.rules&&typeof f.rules==='object'?f.rules:null}));const ids=o.firms.map(f=>f.id);
+o.accounts=(d.accounts||[]).filter(a=>a&&ids.includes(String(a.firmId))&&STAGES.includes(a.stage)).map(a=>({id:String(a.id||uid()),firmId:String(a.firmId),name:String(a.name||''),size:+a.size||0,stage:a.stage,risk:a.risk===''||a.risk==null?'':+a.risk,platform:String(a.platform||''),copier:String(a.copier||''),date:String(a.date||''),sd:String(a.sd||''),notes:String(a.notes||'')}));
+if(Array.isArray(d.sizes))o.sizes=d.sizes.map(Number).filter(n=>n>0);if(d.rules&&typeof d.rules==='object')o.rules=d.rules;o.accounts.forEach(a=>{if(!o.sizes.includes(a.size))o.sizes.push(a.size)});o.sizes.sort((a,b)=>a-b);
+o.firms.forEach(f=>{if(!f.rules){f.rules={};Object.keys(o.rules).forEach(s=>{f.rules[s]={};STAGES.forEach(g=>{const v=o.rules[s]?.[g];f.rules[s][g]={risk:v==null?'':v,target:'',dd:''}})})}f.sizes=(f.sizes||o.sizes).slice();o.accounts.filter(a=>a.firmId===f.id).forEach(a=>{if(!f.sizes.includes(a.size))f.sizes.push(a.size)});f.sizes.sort((a,b)=>a-b)});return o}
+let S,P;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.trades)S={trades:SEED,checks:[]};
+try{P=normP(JSON.parse(localStorage.getItem(KP))||{})}catch(e){P=emptyP()}
+const persist=()=>{try{S.trades.forEach(t=>{if(!t.k)t.k='L'+t.id});localStorage.setItem(K,JSON.stringify(S));localStorage.setItem(KP,JSON.stringify(P));return true}catch(e){return false}};
+const save=()=>{if(!persist()){toast('Memorie plină. Fă un backup.');return false}schedSync();return true};
+const ui={firm:null,rf:null,f:'Toate',d:10,cm:0};
+const todayStr=(o=0)=>{const n=new Date(),x=new Date(n.getFullYear(),n.getMonth(),n.getDate()+o);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const LBK='th_lastbackup',LBI='th_lastbackup_img';
+const getLB=(k=LBK)=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+const setLB=(k=LBK)=>{try{localStorage.setItem(k,todayStr())}catch(e){}};
+const bkDays=(k=LBK)=>{const d=getLB(k);return d?Math.round((new Date(todayStr()+'T00:00')-new Date(d+'T00:00'))/864e5):null};
+const bkTxt=(k=LBK)=>{const d=getLB(k),n=bkDays(k);return d?new Date(d+'T00:00').toLocaleDateString('ro-RO')+' · '+(n<=0?'azi':n===1?'ieri':'acum '+n+' zile'):'niciunul încă'};
+const bkLine=()=>{const n=bkDays();return `<p style="margin:0 0 12px;font-size:13px">Ultimul backup: <b class="${n==null||n>=7?'lose':'win'}">${bkTxt()}</b></p>`};
+const bkNudge=()=>{const n=bkDays();return S.trades.length&&(n==null||n>=7)?`<a class="card" href="#date" style="display:block;margin-top:12px;padding:12px 16px"><span class="lose" style="font-weight:700">Backup</span> <span class="hint">· ultimul: ${bkTxt()}. Atinge pentru a exporta.</span></a>`:''};
+/* ---- trading logic ---- */
+const rOf=t=>t.res==='Win'?+t.rr||0:t.res==='Lose'?-(+t.rr||1):0;
+function sess(t){const[h,m]=t.split(':').map(Number),x=h*60+m;return x>=510&&x<=569?'Preopen':x>=570&&x<=665?'NY AM':x>=810&&x<=950?'NY PM':'Interval depășit'}
+function list(){let c=0,pk=0;return[...S.trades].sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)).map(t=>{const r=rOf(t);c=f2(c+r);pk=Math.max(pk,c);return{...t,r,c,s:sess(t.t),z:new Date(t.d+'T12:00').getDay()}})}
+function st(a){const w=a.filter(t=>t.res==='Win'),l=a.filter(t=>t.res==='Lose'),b=a.length-w.length-l.length,gw=w.reduce((s,t)=>s+t.r,0),gl=-l.reduce((s,t)=>s+t.r,0);let c=0,pk=0,mdd=0;a.forEach(t=>{c+=t.r;pk=Math.max(pk,c);mdd=Math.max(mdd,pk-c)});const sum=f2(a.reduce((s,t)=>s+t.r,0));
+return{n:a.length,w:w.length,l:l.length,b,wr:w.length+l.length?w.length/(w.length+l.length):null,sum,avg:a.length?f2(sum/a.length):0,pf:gl?f2(gw/gl):(gw?'∞':'–'),mdd:f2(mdd),rr:w.length?f2(gw/w.length):0,best:a.length?Math.max(...a.map(t=>t.r)):0,worst:a.length?Math.min(...a.map(t=>t.r)):0}}
+function curve(a,h=200){if(!a.length)return'<div class="empty">Adaugă prima tranzacție</div>';const pts=[0,...a.map(t=>t.c)],W=600,mx=Math.max(...pts,.5),mn=Math.min(...pts,0),sp=mx-mn||1,X=i=>i/(pts.length-1||1)*W,Y=v=>12+(1-(v-mn)/sp)*(h-28);
+const d=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+return`<svg viewBox="0 0 ${W} ${h}" width="100%" style="display:block" role="img" aria-label="Curba de capital în R"><defs><filter id="gl" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="var(--ac)"/><stop offset="1" stop-color="var(--ac2)"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".3"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ln)" stroke-dasharray="4 5"/><path d="${d} L${W} ${h} L0 ${h}Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="var(--ac)" stroke-width="6" opacity=".4" filter="url(#gl)"/><path class="draw" pathLength="1" d="${d}" fill="none" stroke="url(#ln)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(pts.length-1)}" cy="${Y(pts.at(-1))}" r="11" fill="var(--ac)" opacity=".22"/><circle cx="${X(pts.length-1)}" cy="${Y(pts.at(-1))}" r="4.5" fill="var(--ac2)"/></svg>`}
+function bars(items){const mx=Math.max(...items.map(i=>Math.abs(i[1])),1);const col=(v,c,up)=>`<div style="flex:1;width:100%;display:flex;align-items:${up?'flex-end':'flex-start'};justify-content:center"><i style="display:block;width:70%;max-width:34px;border-radius:5px;background:var(--${c});height:${v?Math.max(6,Math.abs(v)/mx*100):0}%"></i></div>`;
+return`<div style="display:flex;gap:6px;height:140px">${items.map(([l,v])=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">${col(v>0?v:0,'win',1)}${col(v<0?v:0,'lose',0)}<span class="hint" style="font-size:11px">${l}</span></div>`).join('')}</div>`}
+const tr=t=>`<tr class="c" data-act="trade" data-id="${t.id}"><td class="num hint">${t.id}</td><td>${t.d.split('-').reverse().slice(0,2).join('.')} · ${t.t}</td><td>${t.s==='Interval depășit'?'<span class="lose">În afara intervalului</span>':t.s}</td><td>${t.dir==='Long'?'▲':'▼'} ${t.dir}</td><td><span class="pill ${t.res[0]}">${t.res}</span></td><td class="num ${cl(t.r)}">${fR(t.r)}</td><td>${t.s1||t.s2?'●':''}</td></tr>`;
+const grp=(a,keys,fn)=>`<div class="sc"><table><tr><th></th><th>Trade</th><th>W</th><th>L</th><th>BE</th><th>WR</th><th>Profit</th><th>Medie</th></tr>${keys.map(k=>{const s=st(a.filter(t=>fn(t)===k[0]));return`<tr><td><b>${k[1]}</b></td><td>${s.n}</td><td class="win">${s.w}</td><td class="lose">${s.l}</td><td>${s.b}</td><td>${pc(s.wr)}</td><td class="num ${cl(s.sum)}">${fR(s.sum)}</td><td class="num">${s.n?fR(s.avg):'–'}</td></tr>`}).join('')}</table></div>`;
+/* ---- prop logic ---- */
+const firmAccs=id=>P.accounts.filter(a=>a.firmId===id);
+function cap(fid){const r={Challenge:0,Buffer:0,SIM:0,Live:0,n:0,c:{Challenge:0,Buffer:0,SIM:0,Live:0}};P.accounts.forEach(a=>{if(fid&&a.firmId!==fid)return;r[a.stage]+=a.size;r.c[a.stage]++;r.n++});r.total=r.Challenge+r.Buffer+r.SIM+r.Live;return r}
+const capRow=c=>`<div class="cap">${STAGES.map(g=>`<div>${g}<b class="num ${g==='Live'?'win':''}">${money(c[g])}</b></div>`).join('')}</div>`;
+const rule=(fid,size,stage)=>{const f=P.firms.find(x=>x.id===fid);return{risk:'',target:'',dd:'',...(f?.rules?.[size]?.[stage]||{})}};
+function prog(a){const rl=rule(a.firmId,a.size,a.stage),risk=+a.risk||+rl.risk||0;if(!risk)return null;let c=0,pk=0;list().filter(t=>a.sd?t.d>=a.sd:(!a.date||t.d>=a.date)).forEach(t=>{c+=t.r;pk=Math.max(pk,c)});return{profit:c*risk,dd:(pk-c)*risk,rl}}
+function ready(){return P.accounts.filter(a=>!PASSED.includes(a.stage)).map(a=>({a,p:prog(a)})).filter(x=>x.p&&+x.p.rl.target>0&&Math.round(x.p.profit)>=+x.p.rl.target)}
+function progHtml(a){if(PASSED.includes(a.stage))return'';const p=prog(a);if(!p)return'';const T=+p.rl.target||0,D=+p.rl.dd||0,pr=Math.round(p.profit),left=D?D-p.dd:0,bad=D&&left<=D*.25,sg=pr<0?'-':pr>0?'+':'';
+return`<div class="pg"><div class="row sp"><span class="k">Profit estimat</span><b class="num ${cl(pr)}">${sg}${money(Math.abs(pr))}${T?` / ${money(T)}`:''}</b></div>${T?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,pr/T*100))}%"></i></div>`:''}${D?`<div class="row sp" style="margin-top:12px"><span class="k">Drawdown rămas</span><b class="num ${bad?'lose':''}">${money(Math.max(0,Math.round(left)))} / ${money(D)}</b></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,left/D*100))}%;background:${bad?'var(--lose)':'var(--win)'}"></i></div>`:''}${!T&&!D?'<div class="hint">Setează ținta și drawdown-ul în Risc, la această firmă.</div>':''}</div>`}
+const ticker=a=>{if(!a.length)return'';const x=a.slice(-10).reverse().map(t=>`<span><b class="${cl(t.r)}">${t.id}</b> ${t.dir==='Long'?'▲':'▼'} ${t.dir} <em class="${cl(t.r)}">${fR(t.r)}</em></span>`).join('');return`<div class="tick" aria-hidden="true"><div class="tk">${x}${x}</div></div>`};
+function heat(a,off=0){const now=new Date(),vd=new Date(now.getFullYear(),now.getMonth()+off,1),y=vd.getFullYear(),mo=vd.getMonth(),cur=off===0,mk=y+'-'+String(mo+1).padStart(2,'0'),m={};a.forEach(t=>{if(t.d.startsWith(mk)){const k=+t.d.slice(8);m[k]=f2((m[k]||0)+t.r)}});const first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
+let h=['L','M','M','J','V','S','D'].map(x=>`<span class="cd">${x}</span>`).join('')+'<i class="e"></i>'.repeat(first);
+for(let d=1;d<=days;d++){const v=m[d],c=v==null?'':v>0?'win':v<0?'lose':'be';h+=`<div class="cal${cur&&d===now.getDate()?' today':''}${cur&&d>now.getDate()?' fut':''}" ${v!=null?`style="background:color-mix(in srgb,var(--${c}) ${Math.min(34,12+Math.abs(v)*7)}%,var(--s2));border-color:color-mix(in srgb,var(--${c}) 40%,transparent)"`:''}><small>${d}</small>${v!=null?`<b class="num ${c}">${fR(v)}</b>`:''}</div>`}return`<div class="calg">${h}</div>`}
+const ring=s=>{const C=2*Math.PI*46,w=s.wr||0;return`<svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Win rate ${pc(s.wr)}"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--ac2)"/><stop offset="1" stop-color="var(--win)"/></linearGradient></defs><circle cx="60" cy="60" r="46" fill="none" stroke="var(--s2)" stroke-width="9"/><circle cx="60" cy="60" r="46" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${f2(C*w)} ${f2(C)}" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" font-family="Fraunces,serif" font-size="27" fill="var(--tx)">${pc(s.wr)}</text></svg>`};
+const curRF=()=>P.firms.find(x=>x.id===ui.rf)||P.firms[0];
+function rulesUI(){const f=curRF();if(!f)return'<h2>Reguli pe firmă</h2><div class="card empty">Adaugă o firmă în Prop firms ca să îi setezi regulile.</div>';const lab={risk:'risc',target:'țintă',dd:'drawdown'};
+return`<h2>Reguli pe firmă</h2><div class="chips">${P.firms.map(x=>`<button class="${x.id===f.id?'on':''}" data-act="rfirm" data-id="${x.id}">${esc(x.name)}</button>`).join('')}</div><p class="hint" style="margin:12px 0">Regulile sunt separate pentru fiecare firmă. Riscul se aplică conturilor ${esc(f.name)} cu aceeași mărime și același stadiu. Ținta și drawdown-ul (USD) alimentează progresul conturilor.</p><div class="rf">${f.sizes.map(s=>`<div class="card"><div class="row sp"><b class="serif" style="font-size:20px">${sz(s)}</b><button class="ib d" data-act="delSize" data-id="${s}" aria-label="Elimină mărimea">${ic('trash')}</button></div><div class="sc"><table class="rt"><tr><th>Stadiu</th><th>Risc</th><th>Țintă</th><th>Drawdown</th></tr>${STAGES.map(g=>{const r=rule(f.id,s,g);return`<tr><td><span class="pill st ${g}">${g}</span></td>${['risk','target','dd'].map(k=>k==='target'&&PASSED.includes(g)?'<td class="hint" style="text-align:center">—</td>':`<td><input type="number" inputmode="decimal" min="0" step="any" placeholder="—" data-rs="${s}" data-rg="${g}" data-rk="${k}" value="${r[k]===''?'':esc(r[k])}" aria-label="${sz(s)} ${g} ${lab[k]}"></td>`).join('')}</tr>`}).join('')}</table></div></div>`).join('')}</div><div class="row" style="margin-top:12px"><input id="newSize" type="number" inputmode="numeric" min="1" placeholder="Mărime nouă, ex. 200000" aria-label="Mărime nouă"><button class="btn" data-act="addSize" style="flex:none">${ic('plus')}Adaugă</button></div>`}
+/* ---- views ---- */
+const V={
+dashboard(){const a=list(),s=st(a),now=new Date(),pd2=n=>String(n).padStart(2,'0'),mk=now.getFullYear()+'-'+pd2(now.getMonth()+1),tod=mk+'-'+pd2(now.getDate()),ms=st(a.filter(t=>t.d.startsWith(mk))),vd=new Date(now.getFullYear(),now.getMonth()+ui.cm,1),vk=vd.getFullYear()+'-'+pd2(vd.getMonth()+1),vs=st(a.filter(t=>t.d.startsWith(vk))),used=a.filter(t=>t.d===tod).map(t=>t.s),c=cap(),h=now.getHours();
+const rd=ready(),readyHtml=rd.length?`<div class="card" style="margin-top:12px;border-color:color-mix(in srgb,var(--win) 55%,var(--ln))"><div class="row sp"><b class="win">Obiectiv îndeplinit</b><span class="hint">${rd.length} ${rd.length>1?'conturi':'cont'}</span></div>${rd.map(({a,p})=>{const nx=STAGES[STAGES.indexOf(a.stage)+1],fm=P.firms.find(f=>f.id===a.firmId);return`<div class="row sp" style="padding:12px 0;border-top:1px solid var(--ln);margin-top:10px;gap:12px;flex-wrap:wrap"><div><b>${esc(a.name)}</b> <span class="hint">· ${esc(fm?fm.name:'')} · ${sz(a.size)}</span><div class="hint" style="margin-top:4px"><span class="pill st ${a.stage}">${a.stage}</span> → <span class="pill st ${nx}">${nx}</span> · <span class="num win">+${money(Math.round(p.profit))}</span> / <span class="num">${money(p.rl.target)}</span></div></div><button class="btn" data-act="promote" data-id="${a.id}" style="min-height:40px">Mută în ${nx}</button></div>`}).join('')}</div>`:'';
+let streak=0,sr='';for(let i=a.length-1;i>=0;i--){const x=a[i].res;if(!sr)sr=x;if(x===sr)streak++;else break}
+return`${ticker(a)}<p class="hint" style="margin:0">${ZILE[now.getDay()]}, ${now.getDate()} ${LUNI[now.getMonth()]} ${now.getFullYear()}</p><h1>${h<12?'Bună dimineața':h<18?'Bună ziua':'Bună seara'}</h1><p class="sub">Un trade pe sesiune. Disciplina contează mai mult decât talentul.</p>
+<div class="card hero"><div><div class="k">Rezultat total</div><div class="big num ${cl(s.sum)}">${fR(s.sum)}</div><div class="hint">${s.n} tranzacții · luna aceasta <span class="num">${fR(ms.sum)}</span>${streak>1?` · serie de ${streak} ${sr}`:''}</div><div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)"><div class="k">${LUNI[now.getMonth()]} ${now.getFullYear()}</div><div class="v num ${cl(ms.sum)}" style="font-size:34px">${fR(ms.sum)}</div><div class="hint">${ms.n} tranzacții luna aceasta</div></div></div><div>${curve(a)}</div></div>
+${readyHtml}${bkNudge()}<div class="grid g4" style="margin-top:12px">${[['Win rate',pc(s.wr),`${s.w}W · ${s.l}L · ${s.b}BE`],['Profit factor',s.pf,'câștiguri ÷ pierderi'],['RR mediu la win',s.rr,'media pe câștiguri'],['Drawdown maxim','-'+s.mdd+'R','cea mai mare scădere']].map(([k,v,h])=>`<div class="card"><div class="k">${k}</div><div class="v num">${v}</div><div class="hint">${h}</div></div>`).join('')}</div>
+<div class="two" style="margin-top:12px"><div class="card"><div class="row sp"><button class="ib" data-act="cal" data-id="-1" aria-label="Luna precedentă" style="width:38px;height:38px">${ic('back')}</button><div style="text-align:center;flex:1"><b>${LUNI[vd.getMonth()]} ${vd.getFullYear()}</b><div class="num ${cl(vs.sum)}" style="font-weight:700">${fR(vs.sum)}</div></div><button class="ib" data-act="cal" data-id="1" aria-label="Luna următoare" style="width:38px;height:38px${ui.cm>=0?';opacity:.35':''}" ${ui.cm>=0?'disabled':''}>${ic('chev')}</button></div>${ui.cm<0?'<button class="btn g w" data-act="cal" data-id="0" style="min-height:34px;margin-top:10px;font-size:13px">Înapoi la luna curentă</button>':''}${heat(a,ui.cm)}</div><div class="card"><b>Rată de câștig</b><div class="rg">${ring(s)}<div class="hint"><span class="win">${s.w} câștigate</span><br><span class="lose">${s.l} pierdute</span><br>${s.b} la break-even</div></div></div></div>
+<div class="two" style="margin-top:12px"><div class="card"><b>Sesiunile de azi</b><div class="grid g3" style="margin-top:12px">${['Preopen','NY AM','NY PM'].map(x=>`<div style="text-align:center;padding:12px 6px;border-radius:12px;background:var(--s2)"><div class="k">${x}</div><div class="${used.includes(x)?'win':'hint'}" style="font-weight:700;margin-top:4px">${used.includes(x)?'Folosită':'Liberă'}</div></div>`).join('')}</div></div>
+<a class="card" href="#conturi" style="display:block"><div class="row sp"><b>Capital în conturi</b>${ic('chev')}</div><div class="v num" style="margin-top:8px">${money(c.total)}</div><div class="hint">${c.n} conturi · <span class="num">${money(c.Live)}</span> Live</div></a></div>
+<h2>Ultimele tranzacții</h2><div class="card sc">${a.length?`<table>${a.slice(-6).reverse().map(tr).join('')}</table>`:'<div class="empty">Nicio tranzacție încă</div>'}</div>`},
+jurnal(){const a=list().reverse(),f=ui.f,x=f==='Toate'?a:a.filter(t=>t.res===f);
+return`<h1>Jurnal</h1><p class="sub">Atinge un rând pentru a-l edita. Sesiunea și R-ul se calculează automat.</p><div class="chips">${['Toate','Win','Lose','BE'].map(c=>`<button class="${c===f?'on':''}" data-act="flt" data-id="${c}">${c}</button>`).join('')}</div><div class="card sc" style="margin-top:12px;padding:8px">${x.length?`<table><tr><th>ID</th><th>Data</th><th>Sesiune</th><th>Direcție</th><th>Rezultat</th><th>R net</th><th></th></tr>${x.map(tr).join('')}</table>`:'<div class="empty">Nimic de afișat</div>'}</div>`},
+statistici(){const a=list(),s=st(a);
+return`<h1>Statistici</h1><p class="sub">Totul în R (1R = riscul unui trade). BE nu intră în win rate.</p><div class="grid g4">${[['Tranzacții',s.n],['Win rate',pc(s.wr)],['Profit',fR(s.sum)],['Medie / trade',fR(s.avg)],['Profit factor',s.pf],['Drawdown maxim','-'+s.mdd+'R'],['Cel mai bun',fR(s.best)],['Cel mai slab',fR(s.worst)]].map(([k,v])=>`<div class="card"><div class="k">${k}</div><div class="v num" style="font-size:24px">${v}</div></div>`).join('')}</div>
+<h2>Pe sesiune</h2><div class="card">${grp(a,['Preopen','NY AM','NY PM','Interval depășit'].map(x=>[x,x]),t=>t.s)}</div><h2>Pe direcție</h2><div class="card">${grp(a,[['Long','▲ Long'],['Short','▼ Short']],t=>t.dir)}</div><h2>Pe zi din săptămână</h2><div class="card">${grp(a,[1,2,3,4,5].map(i=>[i,ZILE[i]]),t=>t.z)}</div>`},
+perioade(){const a=list(),ag={},lg={};a.forEach(t=>{(ag[t.d.slice(0,4)]??=[]).push(t);(lg[t.d.slice(0,7)]??=[]).push(t)});
+const tb=(g,nm)=>`<div class="sc"><table><tr><th></th><th>Trade</th><th>W</th><th>L</th><th>BE</th><th>WR</th><th>Profit</th><th>Cumulat</th></tr>${Object.keys(g).sort().reverse().map(k=>{const s=st(g[k]);return`<tr><td><b>${nm(k)}</b></td><td>${s.n}</td><td class="win">${s.w}</td><td class="lose">${s.l}</td><td>${s.b}</td><td>${pc(s.wr)}</td><td class="num ${cl(s.sum)}">${fR(s.sum)}</td><td class="num">${fR(g[k].at(-1).c)}</td></tr>`}).join('')}</table></div>`;
+const ms=Object.keys(lg).sort().slice(-12);
+return`<h1>Luni și ani</h1><p class="sub">Istoric complet, generat automat din jurnal.</p><h2>Ultimele 12 luni</h2><div class="card">${bars(ms.map(k=>[LUNI[+k.slice(5)-1].slice(0,3),st(lg[k]).sum]))}</div><h2>Pe ani</h2><div class="card">${tb(ag,k=>k)}</div><h2>Pe luni</h2><div class="card">${tb(lg,k=>LUNI[+k.slice(5)-1]+' '+k.slice(0,4))}</div>`},
+strategie(){const ck=S.checks||[],n=ck.length,R=(t,x)=>`<div class="rule${x?' x':''}">${t}</div>`;
+return`<h1>Strategie</h1><p class="sub">Regulile tale. Citește-le înainte de fiecare sesiune.</p>
+<div class="card"><div class="row sp"><b>Checklist înainte de intrare</b><span class="num ac">${n}/${CHECKS.length}</span></div><div class="bar" style="margin:12px 0 6px"><i style="width:${n/CHECKS.length*100}%"></i></div>${CHECKS.map((c,i)=>`<div class="chk ${ck.includes(i)?'on':''}" data-act="chk" data-id="${i}"><u>✓</u><span>${c}</span></div>`).join('')}<button class="btn g w" data-act="rchk" style="margin-top:12px">Resetează checklist</button></div>
+<h2>1. DOL / SWP</h2><div class="card">${R('Așteptăm un SWP (DOL): punct clar pe grafic unde se adună lichiditate.')}${R('Singurul DOL valid este cel mai recent: unul sus și unul jos. Nimic mai în spate.')}${R('Niciodată mai mult de 1 DOL sus și 1 jos pe același timeframe!',1)}${R('DOL valid doar dacă: e punct extrem, format după 8:30 (AM) sau 13:30 (PM), a atras lichiditate la cel puțin o extremitate și e cel mai proaspăt SWP.')}</div>
+<h2>2. Spargerea DOL</h2><div class="card">${R('Așteptăm spargerea lui pentru a da impresia unui BOS și a aduna lichiditate în partea opusă (BSL / SSL).')}${R('Spargerea trebuie să fie rapidă, hotărâtă, impulsivă, cu candele puternice, nu lentă sau letargică.')}</div>
+<h2>3. După spargere</h2><div class="card">${R('Reacție rapidă: fără structură de continuare și fără range după DOL.')}${R('MSS sparge un micro SWP cu displacement și FVG: aceasta este „mâna instituțiilor”.')}${R('MSS valid = candele puternice, corp plin, wick mic, închidere cu corp puternic după micro SWP. Wick mare = rejecție, nu MSS.',1)}</div>
+<h2>4. Entry</h2><div class="card"><p style="margin:0 0 10px">Așteptăm revenirea înainte de DOL + MSS cu displacement și FVG. Intrăm pe revenire la:</p><div class="row" style="flex-wrap:wrap">${['Breaker Block','FVG','FVG EQ','IFVG','OB','EQ OB'].map(x=>`<span class="pill">${x}</span>`).join('')}</div>${R('Nu intrăm pentru că MSS a fost confirmat. Căutăm RR cât mai bun (min 1:2), nu cât mai multe trade-uri.',1)}</div>
+<h2>5. TP și risc</h2><div class="card">${R('TP final în cel mai apropiat BSL / SSL, nu în cel mai îndepărtat!')}${R('Minim RR 1:2. Dacă primul POI nu oferă 1:2, treci automat la următorul POI.')}${R('Un singur trade pe sesiune (Preopen, AM, PM), indiferent de rezultat.',1)}${R('Killzone: 08:30–11:05 și 13:30–15:30 (ora NY).')}</div>`},
+conturi(){if(ui.firm)return V.firm();const c=cap();
+return`<div class="row sp"><h1>Prop firms</h1><button class="btn" data-act="addFirm">${ic('plus')}Firmă nouă</button></div><p class="sub">Capitalul tău în conturi, pe firmă și pe stadiu.</p>
+<div class="card"><div class="k">Capital total</div><div class="v num" style="font-size:36px">${money(c.total)}</div><div class="hint">${P.firms.length} firme · ${c.n} conturi</div>${capRow(c)}</div>
+<h2>Firme</h2>${P.firms.length?P.firms.map(f=>{const x=cap(f.id);return`<div class="card firm" data-act="openFirm" data-id="${f.id}"><div class="row sp"><div><b style="font-size:16px">${esc(f.name)}</b><div class="hint">${x.n} conturi · total <span class="num">${money(x.total)}</span></div></div><div class="row"><button class="ib" data-act="editFirm" data-id="${f.id}" aria-label="Redenumește">${ic('edit')}</button><button class="ib d" data-act="delFirm" data-id="${f.id}" aria-label="Șterge">${ic('trash')}</button></div></div>${capRow(x)}</div>`}).join(''):'<div class="card empty">Nu ai nicio firmă încă.<br><br><button class="btn" data-act="addFirm">Adaugă prima firmă</button></div>'}`},
+firm(){const f=P.firms.find(x=>x.id===ui.firm);if(!f){ui.firm=null;return V.conturi()}const accs=firmAccs(f.id);
+return`<button class="btn g" data-act="back" style="min-height:38px;padding:0 14px;margin-bottom:14px">${ic('back')}Firme</button><div class="row sp"><h1>${esc(f.name)}</h1><button class="btn" data-act="addAcc">${ic('plus')}Cont nou</button></div><p class="sub">${accs.length} conturi</p><div class="card">${capRow(cap(f.id)).replace('margin-top:14px','')}<div class="hint" style="margin-top:10px">Total: <b class="num" style="color:var(--tx)">${money(cap(f.id).total)}</b></div></div>
+<h2>Conturi</h2>${accs.length?`<div class="grid g2">${accs.map(a=>`<div class="card"><div class="row sp"><div><b style="font-size:16px">${esc(a.name)}</b><div class="hint">${sz(a.size)} · <span class="num">${money(a.size)}</span></div></div><span class="pill st ${a.stage}">${a.stage}</span></div><div class="meta"><span>Risc / trade: <b class="num">${a.risk===''?'—':money(a.risk)}</b></span><span>Platformă: <b>${esc(a.platform)||'—'}</b></span><span>Copier: <b>${esc(a.copier)||'—'}</b></span><span>Achiziție: <b>${a.date?new Date(a.date+'T00:00').toLocaleDateString('ro-RO'):'—'}</b></span></div>${progHtml(a)}${a.notes?`<div class="note">${esc(a.notes)}</div>`:''}<div class="row" style="margin-top:14px"><button class="btn g f" data-act="editAcc" data-id="${a.id}">Editează</button><button class="btn d f" data-act="delAcc" data-id="${a.id}">Șterge</button></div></div>`).join('')}</div>`:'<div class="card empty">Niciun cont la această firmă.</div>'}`},
+risc(){const D=[['Challenge',7],['Buffer',10],['SIM / Live',15]];
+return`<h1>Risc</h1><p class="sub">Calculează riscul maxim pe trade și ține evidența regulilor pentru fiecare mărime de cont.</p>
+<div class="card"><b>Calculator</b><div class="grid g2"><div><label for="dd">Drawdown cont (USD)</label><input id="dd" type="number" inputmode="decimal" placeholder="ex. 3500"></div><div><label>Fază</label><div class="seg" id="ph">${D.map(([n,v])=>`<button data-act="ph" data-id="${v}" class="${v===ui.d?'on':''}">${n}</button>`).join('')}</div></div></div><div id="rres" class="hint" style="margin-top:14px">Introdu drawdown-ul. Rotunjește mereu în jos și nu depăși riscul maxim.</div><p class="hint" style="margin:10px 0 0">Challenge = DD ÷ 7 · Buffer = DD ÷ 10 · SIM / Live = DD ÷ 15. Follower: multiplu de ×2 din leader.</p></div>
+${rulesUI()}
+`},
+date(){return`<h1>Date și backup</h1><p class="sub">Datele sunt salvate în acest browser. Fă un backup din când în când.</p><div class="grid g2"><div class="card"><b>Exportă</b><p class="hint">Un singur fișier cu jurnalul, checklist-ul, firmele și conturile.</p>${bkLine()}<button class="btn w" data-act="export">Exportă datele</button></div><div class="card"><b>Importă</b><p class="hint">Acceptă backup-uri noi și cele vechi din Trading Hub sau Prop Desk. Înlocuiește datele pe care le conține.</p><button class="btn g w" data-act="import">Alege fișier</button></div></div>${cloudCard()}<h2>Poze (screenshoturi)</h2><div class="card"><div id="stg" class="hint" style="margin-bottom:12px">Se calculează…</div><p style="margin:0 0 12px;font-size:13px">Ultimul backup poze: <b class="${bkDays(LBI)==null||bkDays(LBI)>=7?'lose':'win'}">${bkTxt(LBI)}</b></p><p class="hint">Pozele sunt păstrate separat de jurnal, ca să nu umple memoria. Pentru a le muta pe alt dispozitiv: importă întâi backup-ul de date (JSON), apoi arhiva cu poze (ZIP).</p><div class="grid g2"><button class="btn w" data-act="exportZip">Exportă pozele (ZIP)</button><button class="btn g w" data-act="importZip">Importă poze (ZIP)</button></div></div><div class="card" style="margin-top:12px;border-color:color-mix(in srgb,var(--lose) 40%,var(--ln))"><b class="lose">Resetează conturile</b><p class="hint">Șterge definitiv firmele, conturile și regulile de risc. Jurnalul rămâne neschimbat.</p><button class="btn d" data-act="reset">Resetează conturile</button></div>`}};
+/* ---- shell ---- */
+const cur=()=>{const h=(location.hash||'#dashboard').slice(1);return ALL.find(n=>n[0]===h)?h:'dashboard'};
+function render(keep){const k=cur(),y=scrollY;
+$('#side').innerHTML='<div class="logo"><s>◆</s><span>Trading Hub<small>Jurnal și conturi prop</small></span></div>'+NAV.map(([g,it])=>`<div class="ng">${g}</div>`+it.map(n=>`<a href="#${n[0]}" class="${n[0]===k?'on':''}">${ic(n[1])}${n[2]}</a>`).join('')).join('');
+{const c=cap(),s=st(list());$('#side').insertAdjacentHTML('beforeend',`<div class="sf"><div class="k">Capital în conturi</div><div class="v num">${money(c.total)}</div><div class="hint">${c.n} conturi · <span class="num ${cl(s.sum)}">${fR(s.sum)}</span></div></div>`)}
+const t=TABS.map(id=>ALL.find(n=>n[0]===id));
+$('#nav').innerHTML=t.map(n=>`<a href="#${n[0]}" class="${n[0]===k?'on':''}">${ic(n[1])}${n[2]==='Prop firms'?'Conturi':n[2]}</a>`).join('')+`<button data-act="more" class="${TABS.includes(k)?'':'on'}">${ic('more')}Mai mult</button>`;
+$('#fab').style.display=k==='conturi'||k==='risc'||k==='date'?'none':'';
+$('#m').innerHTML=V[k]();if(k==='date')fillStorage();scrollTo(0,keep?y:0)}
+$('#fab').innerHTML=ic('plus');
+function sheet(h){const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="sheet">${h}</div>`;$('#ov')?.remove();document.body.appendChild(o);o.onclick=e=>{if(e.target===o)closeSheet()};return o}
+const closeSheet=()=>{const o=$('#ov');if(o){o._cl&&o._cl();o.remove()}};
+let pending=null;const ask=(msg,label,fn)=>{pending=fn;sheet(`<h3>Confirmare</h3><p class="hint" style="font-size:14px">${msg}</p><div class="row" style="margin-top:16px"><button class="btn g f" data-act="close">Anulează</button><button class="btn d f" data-act="yes">${label}</button></div>`)};
+/* ---- forms ---- */
+/* ===== STRAT DE STOCARE =====
+   Acum: date în localStorage (save()), poze în IndexedDB (IMG).
+   Pentru cloud: înlocuiești IMG cu un adaptor cu aceleași metode (put/get/del/keys)
+   și adaugi un push către server în save(). Restul aplicației nu se schimbă. */
+const IMG=(()=>{let db;const open=()=>db||(db=new Promise((ok,no)=>{const r=indexedDB.open('trading_hub_img',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+const tx=(m,fn)=>open().then(d=>new Promise((ok,no)=>{const t=d.transaction('img',m),r=fn(t.objectStore('img'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)}));
+return{put:(id,b)=>tx('readwrite',o=>o.put(b,id)),get:id=>tx('readonly',o=>o.get(id)),del:id=>tx('readwrite',o=>o.delete(id)),keys:()=>tx('readonly',o=>o.getAllKeys())}})();
+const isData=v=>typeof v==='string'&&v.startsWith('data:'),dropImg=v=>{if(v&&!isData(v)){IMG.del(v).catch(()=>{});if(SB_URL)qRm(v)}};
+const d2b=u=>{const[h,b]=u.split(','),m=h.match(/:(.*?);/)[1],bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m})};
+const _u=new Map();
+async function imgUrl(id){if(!id)return null;if(isData(id))return id;if(_u.has(id))return _u.get(id);try{const b=await getImg(id);if(!b)return null;const u=URL.createObjectURL(b);_u.set(id,u);return u}catch(e){return null}}
+async function migrate(){let n=0;for(const t of S.trades)for(const k of ['s1','s2']){if(isData(t[k])){try{const id='i'+uid();await IMG.put(id,d2b(t[k]));t[k]=id;n++}catch(e){}}}if(n)save();return n}
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.7)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+const mb=n=>n>=1073741824?(n/1073741824).toFixed(1)+' GB':Math.max(1,Math.round(n/1048576))+' MB';
+async function fillStorage(){const el=$('#stg');if(!el)return;try{const n=(await IMG.keys()).length,e=await navigator.storage?.estimate?.(),pe=await navigator.storage?.persisted?.();
+el.innerHTML=`<b class="num" style="color:var(--tx)">${n}</b> poze salvate`+(e?` · ${mb(e.usage||0)} folosiți din ${mb(e.quota||0)} disponibili`:'')+(pe==null?'':`<br>Protecție împotriva ștergerii automate: <b class="${pe?'win':'lose'}">${pe?'activă':'inactivă'}</b>${pe?'':' <button class="btn g" data-act="persist" style="min-height:34px;padding:0 12px;font-size:12.5px;margin-left:6px">Activează</button>'}`)}catch(err){el.textContent='Nu pot citi spațiul disponibil.'}}
+/* ZIP (fără compresie) */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+async function buildZip(files){const enc=new TextEncoder(),parts=[],cen=[],now=new Date(),dt=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate(),tm=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);let off=0;
+for(const f of files){const nm=enc.encode(f.name),crc=CRC(new Uint8Array(await f.blob.arrayBuffer())),sz=f.blob.size,h=new DataView(new ArrayBuffer(30));
+h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);parts.push(h.buffer,nm,f.blob);
+const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);cen.push(c.buffer,nm);off+=30+nm.length+sz}
+let cs=0;cen.forEach(x=>cs+=x.byteLength);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
+async function importZip(file){toast('Import în curs…');try{const sz=file.size,tail=new DataView(await file.slice(Math.max(0,sz-70000)).arrayBuffer());let p=tail.byteLength-22;while(p>=0&&tail.getUint32(p,true)!==0x06054b50)p--;if(p<0)throw 0;
+const cnt=tail.getUint16(p+10,true),cds=tail.getUint32(p+12,true),cdo=tail.getUint32(p+16,true),cd=new DataView(await file.slice(cdo,cdo+cds).arrayBuffer()),dec=new TextDecoder();let q=0,ok=0,skip=0;
+for(let i=0;i<cnt;i++){if(cd.getUint32(q,true)!==0x02014b50)break;const meth=cd.getUint16(q+10,true),cs=cd.getUint32(q+20,true),nl=cd.getUint16(q+28,true),el=cd.getUint16(q+30,true),cl=cd.getUint16(q+32,true),lo=cd.getUint32(q+42,true),name=dec.decode(new Uint8Array(cd.buffer,q+46,nl));q+=46+nl+el+cl;
+const m=name.match(/(?:^|\/)(T\d+)_(s1|s2)\.jpe?g$/i),tr=m&&S.trades.find(x=>x.id===m[1].toUpperCase());if(!tr||meth!==0){skip++;continue}
+const lh=new DataView(await file.slice(lo,lo+30).arrayBuffer()),st=lo+30+lh.getUint16(26,true)+lh.getUint16(28,true),id='i'+uid(),k=m[2].toLowerCase();
+await IMG.put(id,new Blob([file.slice(st,st+cs)],{type:'image/jpeg'}));dropImg(tr[k]);tr[k]=id;ok++}
+save();render(1);toast(ok?ok+' poze importate'+(skip?' · '+skip+' ignorate':''):'Nu am găsit poze potrivite')}catch(e){toast('Arhivă invalidă')}}
+async function saveFile(file){try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return true}}catch(e){if(e.name==='AbortError')return false}
+const u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=file.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);return true}
+/* ===== CLOUD (Supabase) ===== */
+let sb=null,SESS=null,syncing=false,again=false,syncT,CL={msg:'',err:0};
+const Sy={ah:'',ru:0,last:0,rm:[]};try{Object.assign(Sy,JSON.parse(localStorage.getItem('th_sync')||'{}'))}catch(e){}
+const pSy=()=>{try{localStorage.setItem('th_sync',JSON.stringify(Sy))}catch(e){}};
+const qRm=id=>{if(!Sy.rm.includes(id)){Sy.rm.push(id);pSy()}};
+try{if(SB_URL&&SB_KEY&&window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+const clTxt=()=>CL.msg||(Sy.last?'Ultima sincronizare: '+new Date(Sy.last).toLocaleString('ro-RO'):'Nesincronizat încă');
+const setCl=(m,err)=>{CL.msg=m;CL.err=err?1:0;const e=$('#cls');if(e){e.textContent=m;e.className='hint'+(err?' lose':'')}};
+const hsh=x=>{let h=5381;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return String(h)};
+const appDoc=()=>JSON.stringify({checks:S.checks||[],pd:P});
+function schedSync(){if(!sb||!SESS)return;if(syncing){again=true;return}clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),3000)}
+async function getImg(id){let b=null;try{b=await IMG.get(id)}catch(e){}if(b||!sb||!SESS)return b||null;
+try{const{data,error}=await sb.storage.from('screens').download(SESS.user.id+'/'+id+'.jpg');if(error||!data)return null;IMG.put(id,data).catch(()=>{});return data}catch(e){return null}}
+function fixIds(){const seen=new Set();let mx=Math.max(0,...S.trades.map(x=>+String(x.id).slice(1)||0)),ch=false;[...S.trades].sort((a,b)=>(a.u||0)-(b.u||0)).forEach(t=>{if(seen.has(t.id)){t.id='T'+String(++mx).padStart(3,'0');t.u=Date.now();ch=true}seen.add(t.id)});return ch}
+async function syncTrades(){const uid=SESS.user.id,rows=[];
+for(let off=0;;off+=1000){const{data,error}=await sb.from('trades').select('k,u,deleted,data').range(off,off+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
+persist();const R=new Map(rows.map(r=>[r.k,r])),L=new Map(S.trades.map(t=>[t.k,t])),tomb=new Map((S.tomb||[]).map(x=>[x.k,x]));let ch=false;
+for(const r of rows){const l=L.get(r.k),tb=tomb.get(r.k);
+if(r.deleted){if(l&&(l.u||0)<=r.u){S.trades=S.trades.filter(x=>x!==l);['s1','s2'].forEach(k=>{if(l[k]&&!isData(l[k]))IMG.del(l[k]).catch(()=>{})});ch=true}continue}
+if(tb&&tb.u>=r.u)continue;
+if(!l){S.trades.push({...r.data,k:r.k,u:r.u});ch=true}else if(r.u>(l.u||0)){S.trades[S.trades.indexOf(l)]={...r.data,k:r.k,u:r.u};ch=true}}
+if(fixIds())ch=true;
+const up=[];for(const l of S.trades){const r=R.get(l.k);if(!r||(l.u||0)>r.u)up.push({user_id:uid,k:l.k,u:l.u||0,deleted:false,data:l})}
+for(const tb of tomb.values()){const r=R.get(tb.k);if(r&&!r.deleted&&tb.u>=r.u)up.push({user_id:uid,k:tb.k,u:tb.u,deleted:true,data:{}})}
+for(let i=0;i<up.length;i+=200){const{error}=await sb.from('trades').upsert(up.slice(i,i+200),{onConflict:'user_id,k'});if(error)throw error}
+S.tomb=[];persist();if(ch)render(1)}
+async function syncApp(){const{data:r,error}=await sb.from('app_data').select('data,u').maybeSingle();if(error)throw error;
+const doc=appDoc(),h=hsh(doc),emptyLocal=!P.firms.length&&!P.accounts.length&&!(S.checks||[]).length;
+const pull=()=>{const d=r.data||{};P=normP(d.pd||{});S.checks=d.checks||[];persist();Sy.ah=hsh(appDoc());Sy.ru=r.u;render(1)};
+const push=async()=>{const u=Date.now(),{error}=await sb.from('app_data').upsert({user_id:SESS.user.id,u,data:JSON.parse(doc)});if(error)throw error;Sy.ah=h;Sy.ru=u};
+if(!r)return push();
+if(!Sy.ah){if(emptyLocal)return pull();if(confirm('Pe cloud există deja conturi și reguli de risc.\n\nOK = folosești datele din cloud.\nAnulează = le înlocuiești cu cele de pe acest dispozitiv.'))return pull();return push()}
+if(h!==Sy.ah)return push();
+if(r.u>Sy.ru)return pull()}
+async function syncImages(){const bucket=sb.storage.from('screens'),uid=SESS.user.id;
+if(Sy.rm.length){const{error}=await bucket.remove(Sy.rm.map(i=>uid+'/'+i+'.jpg'));if(!error){Sy.rm=[];pSy()}}
+const have=new Set();for(let off=0;;off+=1000){const{data,error}=await bucket.list(uid,{limit:1000,offset:off,sortBy:{column:'name',order:'asc'}});if(error)throw error;(data||[]).forEach(f=>have.add(f.name));if(!data||data.length<1000)break}
+const local=new Set(await IMG.keys()),need=[];S.trades.forEach(t=>['s1','s2'].forEach(k=>{const v=t[k];if(v&&!isData(v)&&local.has(v)&&!have.has(v+'.jpg'))need.push(v)}));
+let i=0,done=0;await Promise.all([0,1,2].map(async()=>{while(i<need.length){const id=need[i++],b=await IMG.get(id);if(!b)continue;const{error}=await bucket.upload(uid+'/'+id+'.jpg',b,{contentType:'image/jpeg',upsert:true});if(error)throw error;done++;if(need.length>5)setCl('Se urcă pozele… '+done+'/'+need.length)}}))}
+async function syncNow(manual){if(!sb||!SESS)return;if(syncing){again=true;return}syncing=true;setCl('Se sincronizează…');
+try{await syncTrades();await syncApp();await syncImages();Sy.last=Date.now();pSy();setCl('Sincronizat · '+new Date().toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'}));if(manual)toast('Sincronizat')}
+catch(e){console.error(e);setCl('Eroare: '+(e&&e.message||e),1);if(manual)toast('Sincronizare eșuată')}
+finally{syncing=false;if(again){again=false;schedSync()}}}
+const cloudCard=()=>{if(!SB_URL)return`<h2>Cloud</h2><div class="card"><div class="hint">Sincronizarea cu Supabase nu este configurată în acest fișier.</div></div>`;
+if(!sb)return`<h2>Cloud</h2><div class="card"><div class="hint lose">Nu s-a putut încărca Supabase. Verifică internetul și reîncarcă pagina.</div></div>`;
+return`<h2>Cloud</h2><div class="card">`+(SESS?`<div class="row sp"><div><b>Conectat</b><div class="hint">${esc(SESS.user.email||'')}</div></div><span class="pill W">Activ</span></div><div id="cls" class="hint${CL.err?' lose':''}" style="margin:12px 0">${esc(clTxt())}</div><div class="grid g2"><button class="btn w" data-act="cSync">Sincronizează acum</button><button class="btn g w" data-act="cLogout">Deconectează-te</button></div>`:`<p class="hint" style="margin:0">Conectează-te ca să sincronizezi jurnalul, conturile și pozele între dispozitive.</p><label for="cem">Email</label><input id="cem" type="email" autocomplete="username" inputmode="email"><label for="cpw">Parolă</label><input id="cpw" type="password" autocomplete="current-password"><button class="btn w" data-act="cLogin" style="margin-top:16px">Conectează-te</button>`)+`</div>`};
+function tradeForm(id){const ex=id&&S.trades.find(t=>t.id===id),now=new Date(),pad=n=>String(n).padStart(2,'0');
+const t=ex?{...ex}:{d:todayStr(),t:pad(now.getHours())+':'+pad(now.getMinutes()),dir:'Long',res:'Win',rr:'',n:''};let o,saved=false;const orig={s1:ex&&ex.s1,s2:ex&&ex.s2},added=[],cleanup=()=>{if(!saved)added.splice(0).forEach(dropImg)};
+const draw=()=>{const sx=sess(t.t);o=sheet(`<div class="row sp"><h3>${ex?'Editează '+ex.id:'Tranzacție nouă'}</h3><button class="ib" id="x" aria-label="Închide">✕</button></div>
+<div class="grid g2"><div><label for="d">Data</label><input type="date" id="d" value="${t.d}"></div><div><label for="t">Ora (NY)</label><input type="time" id="t" value="${t.t}"></div></div><div style="margin-top:10px"><span class="pill ${sx==='Interval depășit'?'L':'W'}">${sx}</span></div>
+<label>Direcție</label><div class="seg" id="sd">${['Long','Short'].map(x=>`<button data-v="${x}" class="${t.dir===x?'on':''}">${x==='Long'?'▲':'▼'} ${x}</button>`).join('')}</div>
+<label>Rezultat</label><div class="seg" id="sr">${['Win','Lose','BE'].map(x=>`<button data-v="${x}" class="${t.res===x?'on '+x:''}">${x}</button>`).join('')}</div>
+<label for="rr">RR ${t.res==='Win'?'(câte R ai câștigat)':t.res==='Lose'?'(gol = -1R)':''}</label><input id="rr" type="number" step="0.1" inputmode="decimal" value="${t.rr||''}" ${t.res==='BE'?'disabled':''} placeholder="ex. 2.5">
+<label for="n">Notă (opțional)</label><textarea id="n" rows="2">${esc(t.n)}</textarea>
+<label>Screenshoturi</label><div class="shots">${['s1','s2'].map((k,i)=>`<div class="shot" data-k="${k}">${t[k]?'':(i?'După rezultat':'Înainte de intrare')}</div>`).join('')}</div><input type="file" id="fl" accept="image/*" hidden>
+<div class="row" style="margin-top:22px">${ex?'<button class="btn d f" id="del">Șterge</button>':''}<button class="btn f" id="sv">Salvează</button></div>`);
+const rd=()=>{t.d=$('#d',o).value;t.t=$('#t',o).value;t.rr=$('#rr',o).value;t.n=$('#n',o).value};
+o._cl=cleanup;$('#x',o).onclick=closeSheet;$('#t',o).onchange=()=>{rd();draw()};
+$$('#sd button',o).forEach(b=>b.onclick=()=>{rd();t.dir=b.dataset.v;draw()});$$('#sr button',o).forEach(b=>b.onclick=()=>{rd();t.res=b.dataset.v;draw()});
+const drop=k=>{const v=t[k];const x=added.indexOf(v);if(x>=0){added.splice(x,1);dropImg(v)}delete t[k]};
+const pick=k=>{const fl=$('#fl',o);fl.value='';fl.onchange=async()=>{const f=fl.files[0];if(!f)return;rd();try{const b=await shrink(f),id='i'+uid();await IMG.put(id,b);if(!document.body.contains(o)){dropImg(id);return}drop(k);t[k]=id;added.push(id);navigator.storage?.persist?.();draw()}catch(e){toast('Nu am putut salva poza')}};fl.click()};
+const view=k=>imgUrl(t[k]).then(u=>{if(!u)return toast('Poza lipsește. Importă arhiva ZIP cu poze.');const v=document.createElement('div');v.className='ov';v.id='vw';v.style.zIndex=60;v.style.alignItems='center';
+v.innerHTML=`<div style="width:100%;max-width:980px;padding:14px"><img src="${u}" alt="Screenshot" style="width:100%;max-height:78vh;object-fit:contain;border-radius:12px;background:#000;display:block"><div class="row" style="margin-top:12px"><button class="btn g f" data-v="rep">Înlocuiește</button><button class="btn d f" data-v="del">Șterge</button><button class="btn f" data-v="x">Închide</button></div></div>`;
+document.body.appendChild(v);v.onclick=e=>{const a=e.target.dataset.v;if(e.target===v||a==='x')return v.remove();if(a==='rep'){v.remove();pick(k)}if(a==='del'&&confirm('Ștergi imaginea?')){v.remove();rd();drop(k);draw()}}});
+$$('.shot',o).forEach(sh=>{const k=sh.dataset.k;if(t[k])imgUrl(t[k]).then(u=>{if(u)sh.style.backgroundImage=`url(${u})`;else sh.textContent='Poză lipsă'});sh.onclick=()=>{rd();t[k]?view(k):pick(k)}});
+if(ex)$('#del',o).onclick=()=>{if(confirm('Ștergi tranzacția '+ex.id+'?')){(S.tomb=S.tomb||[]).push({k:ex.k||'L'+ex.id,u:Date.now()});S.trades=S.trades.filter(x=>x.id!==id);save();dropImg(orig.s1);dropImg(orig.s2);closeSheet();render(1)}};
+$('#sv',o).onclick=()=>{rd();if(!t.d||!t.t)return toast('Completează data și ora');t.rr=t.res==='BE'?0:(+t.rr||0);t.u=Date.now();if(!t.k)t.k=ex?'L'+ex.id:uid();
+if(ex)S.trades=S.trades.map(x=>x.id===id?{...t,id}:x);else{const mx=Math.max(0,...S.trades.map(x=>+x.id.slice(1)||0));t.id='T'+String(mx+1).padStart(3,'0');S.trades.push(t)}
+save();saved=true;['s1','s2'].forEach(k=>{if(orig[k]&&orig[k]!==t[k])dropImg(orig[k])});closeSheet();render(1);toast('Tranzacție salvată')}};draw()}
+function firmForm(id){const f=id&&P.firms.find(x=>x.id===id);sheet(`<h3>${f?'Redenumește firma':'Firmă nouă'}</h3><form id="ff" data-id="${id||''}"><label for="fn">Nume prop firm</label><input id="fn" name="name" required maxlength="40" autocomplete="off" value="${esc(f?f.name:'')}"><div class="row" style="margin-top:18px"><button type="button" class="btn g f" data-act="close">Anulează</button><button class="btn f" type="submit">Salvează</button></div></form>`)}
+function accForm(id){const a=id&&P.accounts.find(x=>x.id===id),f=P.firms.find(x=>x.id===ui.firm),v=a||{name:'',size:'',stage:'Challenge',risk:'',platform:'',copier:'',date:'',sd:'',notes:''},I=(l,n,x='')=>`<label>${l}<input name="${n}" ${x} value="${esc(v[n])}" style="margin-top:6px"></label>`;
+sheet(`<h3>${a?'Editează cont':'Cont nou'} · ${esc(f.name)}</h3><form id="af" data-id="${id||''}">${I('Nume / ID cont','name',`maxlength="60" placeholder="Cont ${firmAccs(f.id).length+1}"`)}${I('Mărime cont (USD)','size','type="number" inputmode="numeric" min="1" required list="sl"')}<datalist id="sl">${f.sizes.map(s=>`<option value="${s}">`).join('')}</datalist>
+<label>Stadiu<select name="stage" style="margin-top:6px">${STAGES.map(g=>`<option${g===v.stage?' selected':''}>${g}</option>`).join('')}</select></label>${I('Risc per trade (USD)','risk','type="number" inputmode="decimal" min="0" step="any"')}${I('Platformă','platform','maxlength="40"')}${I('Copier group','copier','maxlength="40"')}${I('Data achiziției','date','type="date"')}${I('Stadiul curent se numără de la','sd','type="date"')}<div class="hint" style="margin-top:4px">Opțional. Progresul față de țintă și drawdown se calculează de la această dată (inclusiv).</div><label>Observații<textarea name="notes" maxlength="500" style="margin-top:6px">${esc(v.notes)}</textarea></label>
+<div class="row" style="margin-top:8px"><button type="button" class="btn g f" data-act="close">Anulează</button><button class="btn f" type="submit">Salvează</button></div></form>`)}
+/* ---- actions ---- */
+function calc(){const v=+$('#dd')?.value,d=ui.d;if($('#rres'))$('#rres').innerHTML=v?`Risc maxim: <b class="ac serif" style="font-size:26px">${Math.floor(v/d)} USD</b><br>${v} ÷ ${d} = ${f2(v/d)}, rotunjit în jos`:'Introdu drawdown-ul.'}
+const A={
+trade:id=>tradeForm(id),newTrade:()=>tradeForm(),flt:id=>{ui.f=id;render(1)},
+chk:id=>{const i=+id,c=S.checks||[];S.checks=c.includes(i)?c.filter(x=>x!==i):[...c,i];save();render(1)},rchk:()=>{S.checks=[];save();render(1)},
+more:()=>sheet(`<h3>Mai mult</h3><div style="margin-top:10px">${ALL.filter(n=>!TABS.includes(n[0])).map(n=>`<a class="mm" href="#${n[0]}" data-act="close">${ic(n[1])}${n[2]}</a>`).join('')}</div>`),
+openFirm:id=>{ui.firm=id;render()},back:()=>{ui.firm=null;render()},addFirm:()=>firmForm(),editFirm:id=>firmForm(id),
+delFirm:id=>{const f=P.firms.find(x=>x.id===id);if(firmAccs(id).length)return toast('Șterge mai întâi conturile firmei '+f.name);ask('Ștergi firma <b>'+esc(f.name)+'</b>?','Șterge',()=>{P.firms=P.firms.filter(x=>x.id!==id);save();closeSheet();render(1);toast('Firmă ștearsă')})},
+addAcc:()=>accForm(),editAcc:id=>accForm(id),
+delAcc:id=>{const a=P.accounts.find(x=>x.id===id);ask('Ștergi contul <b>'+esc(a.name)+'</b>?','Șterge',()=>{P.accounts=P.accounts.filter(x=>x.id!==id);save();closeSheet();render(1);toast('Cont șters')})},
+ph:id=>{ui.d=+id;$$('#ph button').forEach(b=>b.classList.toggle('on',+b.dataset.id===ui.d));calc()},
+rfirm:id=>{ui.rf=id;render(1)},
+cal:id=>{ui.cm=+id===0?0:Math.min(0,ui.cm+ +id);render(1)},
+promote:id=>{const a=P.accounts.find(x=>x.id===id);if(!a)return;const nx=STAGES[STAGES.indexOf(a.stage)+1];if(!nx)return;
+ask('Muți contul <b>'+esc(a.name)+'</b> din '+a.stage+' în <b>'+nx+'</b>? Progresul pentru '+nx+' se numără de mâine.','Mută',()=>{a.stage=nx;a.sd=todayStr(1);const r=rule(a.firmId,a.size,nx).risk;if(r!=='')a.risk=+r;save();closeSheet();render(1);toast('Cont mutat în '+nx)})},
+addSize:()=>{const f=curRF();if(!f)return toast('Adaugă mai întâi o firmă');const n=Math.round(+$('#newSize').value);if(!(n>0))return toast('Introdu o mărime validă');if(f.sizes.includes(n))return toast('Mărimea există deja');f.sizes.push(n);f.sizes.sort((a,b)=>a-b);f.rules[n]={};if(!P.sizes.includes(n)){P.sizes.push(n);P.sizes.sort((a,b)=>a-b)}save();render(1);toast('Mărime adăugată')},
+delSize:id=>{const f=curRF(),n=+id,u=P.accounts.filter(a=>a.firmId===f.id&&a.size===n).length;ask('Elimini mărimea <b>'+sz(n)+'</b> de la '+esc(f.name)+'?'+(u?` Cele ${u} conturi existente rămân neschimbate.`:''),'Elimină',()=>{f.sizes=f.sizes.filter(x=>x!==n);delete f.rules[n];save();closeSheet();render(1)})},
+export:async()=>{const data=JSON.stringify({...S,pd:P},null,2),file=new File([data],`trading-hub-backup-${new Date().toLocaleDateString('sv-SE')}.json`,{type:'application/json'});if(await saveFile(file)){setLB();render(1);toast('Backup exportat')}},
+exportZip:async()=>{toast('Pregătesc arhiva…');try{const files=[];for(const t of S.trades)for(const k of ['s1','s2']){const v=t[k];if(!v)continue;const b=isData(v)?d2b(v):await getImg(v);if(b)files.push({name:`${t.id}_${k}.jpg`,blob:b})}
+if(!files.length)return toast('Nu ai poze de exportat');const z=await buildZip(files);if(await saveFile(new File([z],`trading-hub-poze-${new Date().toLocaleDateString('sv-SE')}.zip`,{type:'application/zip'}))){setLB(LBI);render(1);toast(files.length+' poze exportate')}}catch(e){toast('Exportul a eșuat')}},
+importZip:()=>$('#fz').click(),
+cLogin:async()=>{if(!sb)return;const e=$('#cem').value.trim(),p=$('#cpw').value;if(!e||!p)return toast('Introdu emailul și parola');const{data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)return toast('Autentificare eșuată: '+error.message);SESS=data.session;toast('Conectat');render(1);syncNow(true)},
+cLogout:async()=>{await sb.auth.signOut();SESS=null;Sy.ah='';Sy.ru=0;pSy();CL.msg='';render(1);toast('Deconectat')},
+cSync:()=>syncNow(true),
+persist:()=>{navigator.storage?.persist?.().then(ok=>{toast(ok?'Protecție activată':'Browserul a refuzat. Fă backup regulat.');fillStorage()})},
+import:()=>$('#fi').click(),
+reset:()=>ask('Ștergi <b>toate</b> firmele, conturile și regulile de risc? Acțiunea nu poate fi anulată.','Șterge tot',()=>{P=emptyP();save();ui.firm=null;closeSheet();render();toast('Conturi resetate')}),
+close:closeSheet,yes:()=>{const f=pending;pending=null;f&&f()}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const b=e.target.closest('button');
+if(el.dataset.act==='openFirm'&&b&&b!==el)return;const fn=A[el.dataset.act];if(fn)fn(el.dataset.id)});
+$('#fab').onclick=()=>A.newTrade();
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f),id=f.dataset.id;
+if(f.id==='ff'){const name=d.get('name').trim();if(!name)return toast('Introdu un nume');if(P.firms.some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase()))return toast('Firma există deja');
+if(id)P.firms.find(x=>x.id===id).name=name;else P.firms.push({id:uid(),name,sizes:[...P.sizes],rules:{}});save();closeSheet();render(1);toast('Salvat')}
+if(f.id==='af'){const size=Math.round(+d.get('size'));if(!(size>0))return toast('Mărime invalidă');const rk=d.get('risk');
+const o={name:d.get('name').trim()||('Cont '+(firmAccs(ui.firm).length+(id?0:1))),size,stage:d.get('stage'),risk:rk===''?'':+rk,platform:d.get('platform').trim(),copier:d.get('copier').trim(),date:d.get('date'),sd:d.get('sd')||'',notes:d.get('notes').trim()};
+if(id){const ex=P.accounts.find(x=>x.id===id);if(ex.stage!==o.stage&&o.sd===(ex.sd||''))o.sd=todayStr(1);Object.assign(ex,o)}else{o.id=uid();o.firmId=ui.firm;P.accounts.push(o)}
+if(!P.sizes.includes(size)){P.sizes.push(size);P.sizes.sort((a,b)=>a-b)}const ff=P.firms.find(x=>x.id===ui.firm);if(ff&&!ff.sizes.includes(size)){ff.sizes.push(size);ff.sizes.sort((a,b)=>a-b);ff.rules[size]??={}}save();closeSheet();render(1);toast('Cont salvat')}});
+document.addEventListener('change',e=>{const t=e.target;
+if(t.dataset.rs!=null){const f=curRF(),s=t.dataset.rs,g=t.dataset.rg,k=t.dataset.rk,v=t.value.trim();if(v!==''&&(isNaN(+v)||+v<0)){toast('Valoare invalidă');return render(1)}
+f.rules[s]??={};f.rules[s][g]={...rule(f.id,s,g),[k]:v===''?'':+v};let n=0;if(k==='risk'&&v!=='')P.accounts.forEach(a=>{if(a.firmId===f.id&&a.size===+s&&a.stage===g){a.risk=+v;n++}});save();render(1);toast(n?`Risc actualizat la ${n} conturi`:'Regulă salvată')}
+if(t.form?.id==='af'&&(t.name==='size'||t.name==='stage')){const r=rule(ui.firm,Math.round(+t.form.size.value),t.form.stage.value).risk;if(r!=='')t.form.risk.value=r}
+if(t.id==='fz'){const fl=t.files[0];t.value='';if(fl)importZip(fl);return}
+if(t.id==='fi'){const fl=t.files[0];t.value='';if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const x=JSON.parse(rd.result);
+const hasT=Array.isArray(x.trades),pd=x.pd||(Array.isArray(x.firms)&&Array.isArray(x.accounts)?x:null);if(!hasT&&!pd)throw 0;
+ask('Importi backup-ul'+(hasT?` (${x.trades.length} tranzacții)`:'')+(pd?` (${(pd.firms||[]).length} firme, ${(pd.accounts||[]).length} conturi)`:'')+'? Datele corespunzătoare vor fi înlocuite.','Importă',async()=>{if(hasT)S={trades:x.trades,checks:x.checks||[]};if(pd)P=normP(pd);save();ui.firm=null;closeSheet();render();toast('Backup importat');if(hasT&&await migrate())render(1)})}catch(err){toast('Fișier de backup invalid')}};rd.readAsText(fl)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='dd')calc();if(t.form?.id==='af'&&t.name==='size'){const r=rule(ui.firm,Math.round(+t.value),t.form.stage.value).risk;if(r!=='')t.form.risk.value=r}});
+addEventListener('hashchange',()=>{ui.firm=null;ui.cm=0;closeSheet();render()});
+let SEC=false;try{SEC=localStorage.getItem('th_secret')==='1'}catch(e){}
+const setSec=()=>{document.body.classList.toggle('sec',SEC);$('#eye').innerHTML=ic(SEC?'eyeoff':'eye');$('#eye').setAttribute('aria-pressed',SEC);try{localStorage.setItem('th_secret',SEC?'1':'0')}catch(e){}};
+$('#eye').onclick=()=>{SEC=!SEC;setSec();toast(SEC?'Mod secret activat':'Sumele sunt vizibile')};if(sb){sb.auth.getSession().then(({data})=>{SESS=data&&data.session;if(SESS)syncNow();else if(cur()==='date')render(1)});sb.auth.onAuthStateChange((_e,x)=>{SESS=x})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});addEventListener('online',()=>syncNow());
+setSec();render();migrate().then(n=>{if(n){render(1);toast(n+' poze mutate în spațiul nou')}});
+</script></body></html>
