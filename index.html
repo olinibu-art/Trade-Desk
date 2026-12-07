@@ -365,7 +365,7 @@ function prog(a){const rl=rule(a.firmId,a.size,a.stage),risk=+a.risk||+rl.risk||
 function ready(){return P.accounts.filter(a=>!PASSED.includes(a.stage)).map(a=>({a,p:prog(a)})).filter(x=>x.p&&+x.p.rl.target>0&&Math.round(x.p.profit)>=+x.p.rl.target)}
 function accState(a){const p=prog(a);if(!p)return null;const T=+p.rl.target||0,D=+p.rl.dd||0;if(D&&p.dd>=D)return{c:'r',t:'Drawdown atins'};if(!PASSED.includes(a.stage)&&T&&Math.round(p.profit)>=T)return{c:'g',t:'Țintă atinsă'};if(D&&D-p.dd<=D*.25)return{c:'y',t:'Drawdown aproape'};return D||T?{c:'g',t:'În regulă'}:null}
 /* ---- eligibilitate payout (SIM / Live) ---- */
-const PK=[['pdays','Zile profitabile minime'],['pdmin','Profit minim pe zi (USD)'],['cons','Consistență: ziua maximă (% din profit)'],['thr','Prag de păstrat în cont (USD)'],['pmin','Payout minim (USD)'],['pmax','Payout maxim (USD)'],['gap','Zile între payout-uri']];
+const PK=[['pdays','Zile profitabile minime'],['pdmin','Profit minim pe zi (USD)'],['cons','Consistență: ziua maximă (% din profit)'],['gap','Zile între payout-uri']];
 const stFrom=a=>a.sd||a.date||'';
 const accPays=a=>(P.payouts||[]).filter(p=>p.accId===a.id&&p.d>=stFrom(a)).sort((x,y)=>x.d.localeCompare(y.d));
 const paidSum=a=>PASSED.includes(a.stage)?accPays(a).reduce((s,p)=>s+p.amt,0):0;
@@ -377,12 +377,11 @@ const R=p.rl,v=k=>+R[k]||0;if(!PK.some(([k])=>v(k)>0))return{need:'Completează 
 const risk=+a.risk||+R.risk,pays=accPays(a),last=pays.length?pays.at(-1).d:'',from=stFrom(a),days={};
 list().filter(t=>(!from||t.d>=from)&&(!last||t.d>last)).forEach(t=>days[t.d]=(days[t.d]||0)+t.r*risk);
 const vals=Object.values(days).map(x=>Math.round(x*100)/100),cyc=vals.reduce((s,x)=>s+x,0),good=vals.filter(x=>x>0&&x>=v('pdmin')).length,best=Math.max(0,...vals);
-const bal=Math.round(p.profit-paidSum(a)),free=Math.max(0,bal-v('thr')),avail=v('pmax')?Math.min(free,v('pmax')):free,share=cyc>0?best/cyc*100:null,C=[];
+const bal=Math.round(p.profit-paidSum(a)),free=Math.max(0,bal),avail=free,share=cyc>0?best/cyc*100:null,C=[];
 const add=(l,val,ok)=>C.push({l,val,ok});
 if(v('pdays'))add('Zile profitabile',good+' / '+v('pdays'),good>=v('pdays'));
 if(v('cons'))add('Consistență (max. '+v('cons')+'%)',share==null?'fără profit':Math.ceil(share)+'%',share!=null&&share<=v('cons')+1e-9);
-if(v('thr'))add('Balanță peste prag',`<span class="num">${money(bal)} / ${money(v('thr'))}</span>`,bal>v('thr'));
-add(v('pmin')?'Disponibil (min. '+money(v('pmin'))+')':'Sumă disponibilă',`<span class="num">${money(avail)}</span>`,avail>0&&avail>=v('pmin'));
+add('Sumă disponibilă',`<span class="num">${money(avail)}</span>`,avail>0);
 const today=todayStr(),gapD=last&&v('gap')?addD(last,v('gap')):'';if(gapD)add('Interval între payout-uri','din '+roD(gapD),today>=gapD);
 const dead=+R.dd>0&&p.dd>=+R.dd;if(dead)add('Drawdown','atins',false);
 const ok=C.every(c=>c.ok);let next='';
